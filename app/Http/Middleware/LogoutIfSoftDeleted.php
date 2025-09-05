@@ -2,12 +2,13 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
-class Admin
+class LogoutIfSoftDeleted
 {
     /**
      * Handle an incoming request.
@@ -16,9 +17,13 @@ class Admin
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::user()->role === 'admin') {
-            return $next($request);
+        $user = Auth::user();
+        if ($user instanceof User && !is_null($user->getAttribute('deleted_at'))) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+            return redirect()->route('login')->with('error', 'Your account has been deactivated.');
         }
-        return redirect('/reports')->with("error","only admin can access");
+        return $next($request);
     }
 }

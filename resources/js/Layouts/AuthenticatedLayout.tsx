@@ -48,7 +48,7 @@ export default function AuthenticatedLayout({
                             <ToastContainer className="capitalize" />
 
                             <div className="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                                {user.role === "admin" && (
+                                {['admin', 'super_admin'].includes(user.role) && (
                                     <NavLink
                                         href={route("dashboard.index")}
                                         active={route().current(
@@ -62,7 +62,7 @@ export default function AuthenticatedLayout({
                                     href={route("reports.index")}
                                     active={route().current("reports.index")}
                                 >
-                                    Reports
+                                    My Reports
                                 </NavLink>
 
                                 <NavLink
@@ -73,7 +73,7 @@ export default function AuthenticatedLayout({
                                 >
                                     Last Report
                                 </NavLink>
-                                {user.role === "admin" && (
+                                {['admin', 'super_admin'].includes(user.role) && (
                                     <NavLink
                                         href={route("admin.index")}
                                         active={route().current("admin.index")}
@@ -179,7 +179,7 @@ export default function AuthenticatedLayout({
                     }
                 >
                     <div className="space-y-1 pb-3 pt-2">
-                        {user.role === "admin" && (
+                        {['admin', 'super_admin'].includes(user.role) && (
                             <ResponsiveNavLink
                                 href={route("dashboard.index")}
                                 active={route().current("dashboard.index")}
@@ -192,7 +192,7 @@ export default function AuthenticatedLayout({
                             href={route("reports.index")}
                             active={route().current("reports.index")}
                         >
-                            Reports
+                            My Reports
                         </ResponsiveNavLink>
                         <ResponsiveNavLink
                             href={route("reports.lastReport")}

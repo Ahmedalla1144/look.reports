@@ -15,6 +15,6 @@ trait HasUpdateHandler
             return redirect()->back()->with('error', 'Movie Update failed' . $e->getMessage());
         }
         $name = $model->name;
-        return redirect()->route('reports.lastReport')->with('success', "Movie $name Edited Success.");
+        return redirect()->route('reports.lastReport')->with('success', "Movie $name Updated Success.");
     }
 }

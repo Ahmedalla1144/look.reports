@@ -5,6 +5,7 @@ export interface User {
     email_verified_at?: string;
     role: string;
     company: string;
+    deleted_at?: string
 }
 
 export type meta = {

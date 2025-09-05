@@ -14,10 +14,11 @@ return new class extends Migration
     {
         Schema::create('reports', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(User::class)->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(User::class)->constrained();
             $table->longText('content')->nullable();
             $table->timestamp('report_date');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

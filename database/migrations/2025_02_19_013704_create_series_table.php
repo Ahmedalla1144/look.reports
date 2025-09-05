@@ -21,6 +21,7 @@ return new class extends Migration
             $table->foreignIdFor(Category::class)->constrained();
             $table->foreignIdFor(Report::class)->constrained();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

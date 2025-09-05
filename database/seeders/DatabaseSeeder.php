@@ -34,6 +34,14 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Ahmed Alaa',
                 'email' => 'ahmed.alla56756@gmail.com',
                 'password' => bcrypt('password'),
+                'role' => 'super_admin',
+                'email_verified_at' => now(),
+                'company' => 'var'
+            ]);
+            User::factory()->create([
+                'name' => 'Ahmed Alaa',
+                'email' => 'ahmedd.alla56756@gmail.com',
+                'password' => bcrypt('password'),
                 'role' => 'admin',
                 'email_verified_at' => now(),
                 'company' => 'var'

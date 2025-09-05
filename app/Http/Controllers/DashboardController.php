@@ -15,11 +15,12 @@ class DashboardController extends Controller
      */
     public function index()
     {
-        $usersReportsCount = User::select('id', 'name', 'role')->withCount('reports')->get();
+        $usersReportsCount = User::select('id', 'name', 'role')->withCount('reports')->having('reports_count', '>', 0)->get();
         return Inertia::render('Dashboard')->with(compact('usersReportsCount'));
     }
 
-    public function show(User $user) {
+    public function show(User $user)
+    {
         $user = UserResource::make($user);
 
 

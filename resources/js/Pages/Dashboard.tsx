@@ -57,9 +57,9 @@ export default function Dashboard({ usersReportsCount }: Props) {
                                                     </span>{" "}
                                                     <span
                                                         className={`px-1 rounded text-lg text-white font-semibold capitalize ${
-                                                            role === "admin"
-                                                                ? "bg-red-600"
-                                                                : "bg-amber-700"
+                                                            role === "super_admin"
+                                                                ? "bg-red-600" : role === 'admin'
+                                                                ? "bg-amber-700" : 'bg-blue-500'
                                                         }`}
                                                     >
                                                         {role}

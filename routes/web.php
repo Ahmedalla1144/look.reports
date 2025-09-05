@@ -7,7 +7,6 @@ use App\Http\Controllers\MovieController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SeriesController;
-use App\Http\Middleware\Admin;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -28,13 +27,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('series', SeriesController::class)->only(['edit', 'update']);
     Route::resource('movie', MovieController::class)->only(['edit', 'update']);
 
-    Route::middleware(Admin::class)->group(function () {
+    Route::middleware('role:admin,super_admin')->group(function () {
         //dashboard
         Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
         Route::get('dashboard/reports/{user}', [DashboardController::class, 'show'])->name('dashboard.show');
 
+        // admin
         Route::post('/admin/update-role', [AdminController::class, 'updateRole'])->name('admin.updateRole');
-        Route::resource('admin', AdminController::class)->middleware(Admin::class);
+        Route::patch('admin/{user}/restore', [AdminController::class, 'restore'])->name('admin.restore');
+        Route::resource('admin', AdminController::class);
     });
 });
 
